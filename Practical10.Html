@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Practical: A Complete Guide</title>
+
+  <!-- External CSS is normally linked with:
+  <link rel="stylesheet" href="style.css">
+  This program is self-contained, so its styles are inside this file. -->
+
+  <style>
+    /* INTERNAL CSS: selectors, colors, units, layout, and typography */
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      font-size: 16px;
+      --navy: #123553;
+      --blue: #2368a0;
+      --green: #258b69;
+      --light-blue: #edf5fc;
+      --text: #20354a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f7fb;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 1rem 3%;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #a8e4d0;
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 94%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #123553, #2368a0, #258b69);
+      color: white;
+      padding: 4rem 3%;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      max-width: 850px;
+      font-size: 1.2rem;
+    }
+
+    main {
+      padding: 2rem 0;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    section,
+    aside {
+      background: white;
+      border: 1px solid #d8e3ed;
+      border-radius: 12px;
+      margin-bottom: 1.2rem;
+      padding: 1.5rem;
+    }
+
+    h2 {
+      color: var(--blue);
+      border-bottom: 2px solid #dce8f2;
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      color: var(--green);
+    }
+
+    .highlight {
+      background: #e4f5ee;
+      border-left: 5px solid var(--green);
+      padding: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--light-blue);
+      color: var(--blue);
+      border-radius: 20px;
+      padding: 0.25rem 0.7rem;
+      font-weight: bold;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+    }
+
+    .swatch {
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      min-height: 80px;
+    }
+
+    .one { background: #2368a0; }
+    .two { background: rgb(35, 104, 160); }
+    .three { background: hsl(205, 64%, 38%); }
+    .four { background: #258b69; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th,
+    td {
+      border: 1px solid #cbd8e3;
+      padding: 0.7rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--light-blue);
+    }
+
+    pre {
+      background: #102a43;
+      color: #f0f7fc;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    blockquote {
+      border-left: 4px solid var(--green);
+      margin: 1rem 0;
+      padding: 0.5rem 1rem;
+      color: #486177;
+      font-style: italic;
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    /* EXTERNAL CSS EXAMPLE:
+       These rules could be moved into a separate file named style.css. */
+    code {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    ::selection {
+      background: #bdebdc;
+      color: var(--navy);
+    }
+
+    @media (max-width: 700px) {
+      .columns {
+        grid-template-columns: 1fr;
+      }
+
+      .swatches {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <p><strong>WEB DESIGN PRACTICAL</strong></p>
+      <nav aria-label="Main navigation">
+        <a href="#introduction">Introduction</a>
+        <a href="#methods">CSS Methods</a>
+        <a href="#selectors">Selectors</a>
+        <a href="#colors">Colors</a>
+        <a href="#units">Units</a>
+        <a href="#typography">Typography</a>
+        <a href="#activities">Activities</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="introduction">
+    <div class="container">
+      <p class="tag">HTML AND CSS PROJECT</p>
+      <h1>CSS in Action</h1>
+      <p>
+        CSS stands for Cascading Style Sheets. It is used to add colors,
+        fonts, spacing, borders, and page layouts to HTML. This practical
+        demonstrates three methods of CSS and several important styling
+        concepts.
+      </p>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="columns">
+      <section>
+        <h2 style="color: #b34a36;">About This Practical</h2>
+        <p>
+          This heading demonstrates <strong>inline CSS</strong>. The
+          <code>style</code> attribute applies a color directly to this
+          heading. Inline CSS is useful for a small example, but it can
+          become difficult to maintain when many elements need the same style.
+        </p>
+        <p class="highlight">
+          This highlighted paragraph uses a class selector and internal CSS.
+          Classes can be reused on multiple HTML elements.
+        </p>
+      </section>
+
+      <aside>
+        <h2>Learning Objectives</h2>
+        <ul>
+          <li>Understand inline, internal, and external CSS.</li>
+          <li>Use different CSS selectors.</li>
+          <li>Apply colors using different formats.</li>
+          <li>Understand CSS units and measurements.</li>
+          <li>Style fonts and text for readability.</li>
+          <li>Create a page that adjusts to different screens.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section id="methods">
+      <h2>1. Three Ways to Use CSS</h2>
+      <p>
+        CSS rules contain a selector and a declaration. The selector chooses
+        the HTML element. A declaration contains a property and a value.
+      </p>
+
+      <pre><code>p {
+  color: navy;
+  font-size: 18px;
+}</code></pre>
+
+      <table>
+        <tr>
+          <th>CSS Method</th>
+          <th>Where It Is Written</th>
+          <th>Typical Use</th>
+        </tr>
+        <tr>
+          <td>Inline CSS</td>
+          <td>Inside an HTML element's style attribute</td>
+          <td>Styling one specific element</td>
+        </tr>
+        <tr>
+          <td>Internal CSS</td>
+          <td>Inside a style element in the HTML head</td>
+          <td>Styling one webpage</td>
+        </tr>
+        <tr>
+          <td>External CSS</td>
+          <td>Inside a separate .css file</td>
+          <td>Sharing styles across webpages</td>
+        </tr>
+      </table>
+
+      <h3>Inline CSS example</h3>
+      <pre><code>&lt;p style="color: green; font-size: 20px;"&gt;
+  This paragraph has inline CSS.
+&lt;/p&gt;</code></pre>
+
+      <h3>Internal CSS example</h3>
+      <pre><code>&lt;style&gt;
+  h1 {
+    color: blue;
+    text-align: center;
+  }
+&lt;/style&gt;</code></pre>
+
+      <h3>External CSS example</h3>
+      <p>
+        In a two-file project, the HTML document links to
+        <code>style.css</code> from its head:
+      </p>
+      <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+      <p>
+        The separate <code>style.css</code> file could contain:
+      </p>
+      <pre><code>body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f7fb;
+}
+
+h2 {
+  color: #2368a0;
+}</code></pre>
+    </section>
+
+    <section id="selectors">
+      <h2>2. CSS Selectors</h2>
+      <p>
+        A selector tells the browser which elements should receive a style.
+        Here are common selector types:
+      </p>
+      <ul>
+        <li><strong>Element selector:</strong> <code>p</code> selects all paragraphs.</li>
+        <li><strong>Class selector:</strong> <code>.highlight</code> selects elements with that class.</li>
+        <li><strong>ID selector:</strong> <code>#introduction</code> selects the element with that ID.</li>
+        <li><strong>Grouping selector:</strong> <code>h1, h2</code> selects both heading types.</li>
+        <li><strong>Descendant selector:</strong> <code>nav a</code> selects links inside navigation.</li>
+        <li><strong>Pseudo-class:</strong> <code>a:hover</code> styles a link while the pointer is over it.</li>
+      </ul>
+
+      <pre><code>p {
+  line-height: 1.7;
+}
+
+.highlight {
+  background-color: lightyellow;
+}
+
+#introduction {
+  scroll-behavior: smooth;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}</code></pre>
+    </section>
+
+    <section id="colors">
+      <h2>3. Colors in CSS</h2>
+      <p>
+        Colors make a webpage attractive and help separate sections.
+        CSS supports named colors, hexadecimal values, RGB, and HSL.
+      </p>
+
+      <div class="swatches">
+        <div class="swatch one">Hex: #2368a0</div>
+        <div class="swatch two">RGB color</div>
+        <div class="swatch three">HSL color</div>
+        <div class="swatch four">Green: #258b69</div>
+      </div>
+
+      <ul>
+        <li><strong>Color name:</strong> <code>color: tomato;</code></li>
+        <li><strong>Hexadecimal:</strong> <code>color: #2368a0;</code></li>
+        <li><strong>RGB:</strong> <code>color: rgb(35, 104, 160);</code></li>
+        <li><strong>RGBA:</strong> <code>color: rgba(35, 104, 160, 0.5);</code></li>
+        <li><strong>HSL:</strong> <code>color: hsl(205, 64%, 38%);</code></li>
+      </ul>
+
+      <p>
+        The <code>color</code> property changes text color. The
+        <code>background-color</code> property changes the background.
+        Combining a clear background with readable text makes the content
+        more comfortable to read.
+      </p>
+    </section>
+
+    <section id="units">
+      <h2>4. CSS Units</h2>
+      <p>
+        CSS units set widths, heights, margins, padding, and font sizes.
+        Some units are fixed, while others change relative to the screen
+        or the font size.
+      </p>
+
+      <table>
+        <tr>
+          <th>Unit</th>
+          <th>Meaning</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td>px</td>
+          <td>CSS pixels</td>
+          <td><code>border: 1px solid;</code></td>
+        </tr>
+        <tr>
+          <td>%</td>
+          <td>Percentage of a related size</td>
+          <td><code>width: 90%;</code></td>
+        </tr>
+        <tr>
+          <td>em</td>
+          <td>Relative to the current font size</td>
+          <td><code>padding: 1em;</code></td>
+        </tr>
+        <tr>
+          <td>rem</td>
+          <td>Relative to the root font size</td>
+          <td><code>font-size: 1.2rem;</code></td>
+        </tr>
+        <tr>
+          <td>vw</td>
+          <td>One percent of the viewport width</td>
+          <td><code>width: 50vw;</code></td>
+        </tr>
+        <tr>
+          <td>vh</td>
+          <td>One percent of the viewport height</td>
+          <td><code>min-height: 50vh;</code></td>
+        </tr>
+      </table>
+
+      <p>
+        Relative units are useful for responsive design. For example,
+        percentages can make a content area fit the screen, while
+        <code>rem</code> can keep spacing related to the base text size.
+      </p>
+    </section>
+
+    <section id="typography">
+      <h2>5. Typography and Text Styling</h2>
+      <p>
+        Typography is the appearance and arrangement of text. Readable
+        typography helps visitors understand information and find important
+        points on the page.
+      </p>
+
+      <h3>Common font properties</h3>
+      <ul>
+        <li><code>font-family</code> chooses the typeface.</li>
+        <li><code>font-size</code> changes the size of text.</li>
+        <li><code>font-weight</code> makes text light, normal, or bold.</li>
+        <li><code>font-style</code> can make text italic.</li>
+        <li><code>line-height</code> sets the distance between lines.</li>
+        <li><code>letter-spacing</code> changes the space between letters.</li>
+      </ul>
+
+      <h3>Common text properties</h3>
+      <ul>
+        <li><code>text-align</code> aligns text left, right, or center.</li>
+        <li><code>text-decoration</code> adds or removes underlines.</li>
+        <li><code>text-transform</code> changes text to uppercase or lowercase.</li>
+        <li><code>text-indent</code> indents the first line of a paragraph.</li>
+      </ul>
+
+      <p><strong>This text is bold.</strong></p>
+      <p><em>This text is italic.</em></p>
+      <p><u>This text is underlined.</u></p>
+      <blockquote>
+        Good text styling makes a webpage easier to read. Use clear headings,
+        comfortable line spacing, and colors with enough contrast.
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>6. Backgrounds, Borders, and Spacing</h2>
+      <p>
+        CSS can also control the space around elements and their visible
+        borders. Margin creates space outside an element. Padding creates
+        space between the content and the border.
+      </p>
+      <pre><code>.card {
+  background-color: white;
+  border: 1px solid #d8e3ed;
+  border-radius: 12px;
+  margin: 16px;
+  padding: 24px;
+}</code></pre>
+      <p>
+        In this example, the card has a white background, a light border,
+        rounded corners, space on the outside, and space inside the border.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Responsive Web Design</h2>
+      <p>
+        A responsive webpage adjusts to different screen sizes. Flexible
+        widths and media queries help keep text and page sections readable
+        on phones, tablets, and computers.
+      </p>
+      <pre><code>@media (max-width: 700px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+      <p>
+        The media query above changes the two-column section into a single
+        column when the screen is narrow.
+      </p>
+    </section>
+
+    <section id="activities">
+      <h2>8. Practice Activities</h2>
+      <ol>
+        <li>Change the hero background to a different color.</li>
+        <li>Change the main heading to a different font family.</li>
+        <li>Add a new class selector and apply it to a paragraph.</li>
+        <li>Change a width from pixels to a percentage.</li>
+        <li>Try a different RGB or HSL color in the color swatches.</li>
+        <li>Change the border radius of the content sections.</li>
+        <li>Resize the browser and observe how the layout changes.</li>
+      </ol>
+
+      <h3>Review Questions</h3>
+      <ol>
+        <li>What does CSS stand for?</li>
+        <li>Where is internal CSS written?</li>
+        <li>Which symbol begins a class selector?</li>
+        <li>Which symbol begins an ID selector?</li>
+        <li>What does the <code>padding</code> property control?</li>
+        <li>What is one advantage of using an external stylesheet?</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>
+        CSS is an important language for webpage design. It controls colors,
+        fonts, spacing, borders, and layouts. Inline CSS styles one element,
+        internal CSS styles a webpage, and external CSS can share styles
+        across several webpages. Selectors help target elements, while units
+        and typography help make the final design flexible and readable.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>HTML and CSS Practical Program</p>
+    <a href="#introduction">Back to top</a>
+  </footer>
+</body>
+</html>
